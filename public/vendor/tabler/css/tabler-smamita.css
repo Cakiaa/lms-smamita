@@ -1,0 +1,375 @@
+/*
+ * SMAMITA Custom Theme Override untuk Tabler
+ * Warna: Biru Navy #1B3D8C · Oranye #F97316 · Putih
+ */
+
+:root,
+[data-bs-theme="light"] {
+    /* Override Tabler primary → Biru SMAMITA */
+    --tblr-primary:             #1B3D8C;
+    --tblr-primary-rgb:         27, 61, 140;
+    --tblr-primary-text-emphasis: #0D2459;
+    --tblr-primary-bg-subtle:   #EEF3FF;
+    --tblr-primary-border-subtle: #BDCCF0;
+    --tblr-focus-ring-color:    rgba(27,61,140,.25);
+
+    /* Orange sebagai accent */
+    --smamita-orange:           #F97316;
+    --smamita-orange-dark:      #EA580C;
+    --smamita-orange-light:     #FFF7ED;
+    --smamita-blue:             #1B3D8C;
+    --smamita-blue-dark:        #0D2459;
+    --smamita-blue-mid:         #2451AA;
+    --smamita-blue-light:       #EEF3FF;
+
+    /* Font */
+    --tblr-font-sans-serif: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    /* Border radius lebih rounded */
+    --tblr-border-radius:       .5rem;
+    --tblr-border-radius-lg:    .75rem;
+    --tblr-border-radius-xl:    1rem;
+}
+
+/* ══ Navbar vertical / Sidebar ══ */
+.navbar-vertical.navbar-dark {
+    background: linear-gradient(180deg, var(--smamita-blue) 0%, var(--smamita-blue-dark) 100%) !important;
+    border-right: none !important;
+    box-shadow: 4px 0 20px rgba(13,36,89,.18) !important;
+}
+
+/* Logo area di sidebar */
+.navbar-vertical .navbar-brand {
+    padding: 1.25rem 1rem;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+    width: 100%;
+}
+
+/* Nav links di sidebar */
+.navbar-vertical .navbar-nav .nav-link {
+    color: rgba(255,255,255,.75) !important;
+    border-radius: .5rem !important;
+    margin: 1px .5rem;
+    padding: .5rem .75rem !important;
+    transition: background .15s, color .15s;
+}
+.navbar-vertical .navbar-nav .nav-link:hover {
+    color: #fff !important;
+    background: rgba(249,115,22,.2) !important;
+}
+.navbar-vertical .navbar-nav .nav-link.active {
+    color: #fff !important;
+    background: var(--smamita-orange) !important;
+    box-shadow: 0 4px 12px rgba(249,115,22,.35);
+}
+.navbar-vertical .navbar-nav .nav-link .nav-link-icon {
+    color: rgba(255,255,255,.55);
+}
+.navbar-vertical .navbar-nav .nav-link.active .nav-link-icon,
+.navbar-vertical .navbar-nav .nav-link:hover .nav-link-icon {
+    color: rgba(255,255,255,.9);
+}
+
+/* Nav headings */
+.navbar-vertical .navbar-nav .nav-item .nav-link.text-uppercase,
+.navbar-vertical .nav-item.dropdown-toggle-secondary {
+    color: rgba(255,255,255,.4) !important;
+    font-size: .625rem !important;
+    font-weight: 700 !important;
+    letter-spacing: .08em !important;
+    text-transform: uppercase !important;
+    padding: 1rem .75rem .25rem !important;
+    pointer-events: none;
+}
+
+/* Sidebar dropdown submenu */
+.navbar-vertical .navbar-nav .nav-item .dropdown-menu {
+    background: rgba(0,0,0,.15) !important;
+    border: none !important;
+    padding: .25rem 0 .25rem .5rem !important;
+}
+.navbar-vertical .navbar-nav .dropdown-item {
+    color: rgba(255,255,255,.65) !important;
+    font-size: .8125rem;
+    border-radius: .375rem;
+    padding: .375rem .75rem;
+}
+.navbar-vertical .navbar-nav .dropdown-item:hover,
+.navbar-vertical .navbar-nav .dropdown-item.active {
+    background: rgba(249,115,22,.2) !important;
+    color: #fff !important;
+}
+
+/* ══ Top Navbar ══ */
+.navbar-expand-md.navbar-light {
+    background: #fff !important;
+    border-bottom: 2px solid var(--smamita-orange) !important;
+    box-shadow: 0 1px 8px rgba(0,0,0,.06) !important;
+}
+
+/* ══ Buttons primary → biru SMAMITA ══ */
+.btn-primary {
+    background-color: var(--smamita-blue) !important;
+    border-color: var(--smamita-blue) !important;
+    color: #fff !important;
+}
+.btn-primary:hover, .btn-primary:focus {
+    background-color: var(--smamita-blue-dark) !important;
+    border-color: var(--smamita-blue-dark) !important;
+}
+
+/* Orange button */
+.btn-orange {
+    background-color: var(--smamita-orange) !important;
+    border-color: var(--smamita-orange) !important;
+    color: #fff !important;
+}
+.btn-orange:hover {
+    background-color: var(--smamita-orange-dark) !important;
+}
+
+/* ══ Form focus → biru SMAMITA ══ */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--smamita-blue) !important;
+    box-shadow: 0 0 0 .25rem rgba(27,61,140,.2) !important;
+}
+
+/* ══ Cards ══ */
+.card {
+    border-radius: .75rem !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,.05), 0 1px 2px rgba(0,0,0,.04) !important;
+}
+
+/* ══ Page center (login) ══ */
+.page-center {
+    background: #fff;
+    min-height: 100vh;
+}
+
+/* Badge orange accent */
+.badge.bg-orange, .badge-orange {
+    background-color: var(--smamita-orange) !important;
+    color: #fff !important;
+}
+
+/* ══ Stat card top border ══ */
+.card-stat-blue  { border-top: 3px solid var(--smamita-blue) !important; }
+.card-stat-orange{ border-top: 3px solid var(--smamita-orange) !important; }
+.card-stat-mid   { border-top: 3px solid var(--smamita-blue-mid) !important; }
+.card-stat-dark  { border-top: 3px solid var(--smamita-orange-dark) !important; }
+
+.icon-stat-blue  { background: var(--smamita-blue-light); color: var(--smamita-blue); }
+.icon-stat-orange{ background: var(--smamita-orange-light); color: var(--smamita-orange); }
+.icon-stat-mid   { background: var(--smamita-blue-light); color: var(--smamita-blue-mid); }
+.icon-stat-dark  { background: #FFF0EB; color: var(--smamita-orange-dark); }
+
+/* ══ Scrollbar ══ */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(27,61,140,.25); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--smamita-orange); }
+
+/* ══ Tabler page-wrapper offset for sidebar ══ */
+@media (min-width: 992px) {
+    .navbar-vertical.navbar-expand-lg ~ .page-wrapper {
+        margin-left: 15rem;
+    }
+}
+
+/* ════════════════════════════════════════
+   RESPONSIVE — SMAMITA LMS
+   ════════════════════════════════════════ */
+
+/* ── Utility: hide table column on specific breakpoint ── */
+@media (max-width: 767.98px) {
+    .d-none-md   { display: none !important; }   /* hide on <md (phones) */
+    .d-none-sm   { display: none !important; }
+}
+@media (max-width: 991.98px) {
+    .d-none-lg   { display: none !important; }   /* hide on <lg (tablet-portrait) */
+}
+
+/* ── Extra-small (< 576px) ── */
+@media (max-width: 575.98px) {
+    /* Tighter container padding on tiny screens */
+    .page-body .container-xl {
+        padding-left: .75rem;
+        padding-right: .75rem;
+    }
+
+    /* Smaller page-body top space */
+    .page-body {
+        padding-top: .75rem !important;
+    }
+
+    /* Stat card numbers */
+    .card .h2 { font-size: 1.5rem !important; }
+
+    /* Card body/header/footer: tighter on xs */
+    .card-body    { padding: .875rem !important; }
+    .card-header,
+    .card-footer  { padding: .625rem .875rem !important; }
+
+    /* Filter inputs on XS: full width so they don't cause horizontal scroll */
+    form.d-flex .form-control,
+    form.d-flex .form-select,
+    form.d-flex .form-control[style*="width:"],
+    form.d-flex .form-select[style*="width:"] {
+        flex: 1 1 100%;
+        width: 100% !important;
+        min-width: 0;
+    }
+
+    /* Pagination: wrap on tiny screens */
+    .pagination {
+        flex-wrap: wrap;
+        gap: .15rem;
+    }
+
+    /* Rapor/student show: hide less-important columns */
+    .d-none-xs { display: none !important; }
+}
+
+/* ── Small → Medium (< 768px — phones) ── */
+@media (max-width: 767.98px) {
+    /* Page header: stack title + action button on small screens */
+    .page-header .d-flex.justify-content-between,
+    .page-header .d-flex.align-items-center.justify-content-between {
+        flex-wrap: wrap !important;
+        gap: .5rem !important;
+    }
+
+    /* Generic section headers that use justify-content-between */
+    .d-flex.justify-content-between.align-items-center.mb-3,
+    .d-flex.justify-content-between.align-items-center.mb-4,
+    .d-flex.align-items-center.justify-content-between.mb-3,
+    .d-flex.align-items-center.justify-content-between.mb-4 {
+        flex-wrap: wrap !important;
+        gap: .5rem !important;
+    }
+
+    /* Tables: compact text */
+    .table td, .table th {
+        font-size: .78rem;
+        padding-left: .5rem;
+        padding-right: .5rem;
+    }
+
+    /* Table action buttons: smaller */
+    .table .btn-sm,
+    .table .btn-xs {
+        padding: .2rem .35rem !important;
+        font-size: .68rem !important;
+    }
+
+    /* Table: action button group — allow wrap */
+    .table .d-flex.gap-1 {
+        flex-wrap: wrap;
+    }
+
+    /* Topbar title: smaller on phones */
+    .navbar-title.fs-5 {
+        font-size: .92rem !important;
+    }
+
+    /* Breadcrumb: already hidden via d-none d-md-block — no change needed */
+
+    /* Filter forms: stack vertically */
+    .d-flex.flex-wrap.gap-2.justify-content-between.mb-3,
+    .d-flex.flex-wrap.gap-2.justify-content-between.mb-4 {
+        gap: .5rem !important;
+    }
+
+    /* Prestasi/ekskul form filters: full-width inputs on xs */
+    form .form-control[style*="max-width"],
+    form .form-select[style*="max-width"] {
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+
+    /* Ujian tab switcher: smaller text */
+    .ujian-tab-label { font-size: .88rem !important; }
+    .ujian-tab-card  { padding: .75rem !important; gap: .75rem !important; }
+    .ujian-tab-icon  { width: 40px !important; height: 40px !important; }
+
+    /* Quiz cards, assignment cards: full-width on xs */
+    /* already handled by col-md-6 but this ensures spacing */
+    .row.g-3 > [class*="col-md-6"] { }
+
+    /* footer: center */
+    .footer .row { justify-content: center; }
+
+    /* Filter forms: always wrap on small screens */
+    form.d-flex {
+        flex-wrap: wrap !important;
+    }
+
+    /* Filter bar inputs with inline widths → flexible on mobile */
+    form.d-flex .form-control[style*="width:"],
+    form.d-flex .form-select[style*="width:"] {
+        width: auto !important;
+        flex: 1 1 auto;
+        min-width: 120px;
+    }
+
+    /* Card datatable toolbar (per-page select + search): wrap on mobile */
+    .card-body.d-flex.align-items-center.justify-content-between,
+    .card-body.py-2.d-flex.align-items-center.justify-content-between {
+        flex-wrap: wrap !important;
+        gap: .5rem !important;
+    }
+
+    /* Admin toolbar search inputs: take available space */
+    .card-body .d-flex input.form-control[style*="width:"] {
+        flex: 1 1 auto;
+        min-width: 0;
+        width: auto !important;
+    }
+
+    /* Modal dialogs: full width on mobile */
+    .modal-dialog { margin: .5rem; }
+
+    /* Badge rows: tighter on mobile */
+    .d-flex.gap-1.flex-wrap { gap: .25rem !important; }
+}
+
+/* ── Medium → Large (768–991px — tablets portrait) ── */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    /* Sidebar opens as overlay on tablet too (Tabler handles this),
+       but page wrapper needs no left margin below lg */
+    .navbar-vertical.navbar-expand-lg ~ .page-wrapper {
+        margin-left: 0;
+    }
+
+    /* Table: slightly compact */
+    .table td, .table th {
+        font-size: .82rem;
+    }
+}
+
+/* ── Mobile sidebar improvements ── */
+@media (max-width: 991.98px) {
+    /* Sidebar in overlay mode: ensure full scroll */
+    #sidebar .collapse.navbar-collapse {
+        max-height: 80vh;
+        overflow-y: auto;
+    }
+
+    /* Sidebar toggler: ensure visible */
+    .navbar-vertical .navbar-toggler {
+        margin-right: .25rem;
+    }
+
+    /* Logo in sidebar: smaller on mobile */
+    .navbar-vertical .navbar-brand img {
+        height: 46px !important;
+    }
+}
+
+/* ── Print: keep clean ── */
+@media print {
+    .navbar-vertical,
+    header.navbar-expand-md { display: none !important; }
+    .page-wrapper { margin-left: 0 !important; }
+}

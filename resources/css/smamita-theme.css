@@ -1,0 +1,237 @@
+/*
+ * SMAMITA Theme Override
+ * Brand: Oranye · Biru · Putih
+ * Primary  : #1B3D8C (Biru SMAMITA)
+ * Accent   : #F97316 (Oranye SMAMITA)
+ * Background: #FFFFFF
+ */
+
+/* ══ Override Metronic CSS variables ══ */
+:root {
+    --tw-primary:           #1B3D8C;
+    --tw-primary-active:    #0D2459;
+    --tw-primary-light:     #EEF3FF;
+    --tw-primary-clarity:   rgba(27,61,140,.2);
+    --tw-primary-inverse:   #ffffff;
+
+    --smamita-orange:       #F97316;
+    --smamita-orange-hover: #EA580C;
+    --smamita-orange-light: #FFF7ED;
+    --smamita-blue:         #1B3D8C;
+    --smamita-blue-dark:    #0D2459;
+    --smamita-blue-mid:     #2451AA;
+    --smamita-blue-light:   #EEF3FF;
+}
+
+/* ══ Sidebar: Biru tua SMAMITA (dark coal → diganti biru gelap) ══ */
+#sidebar.dark,
+#sidebar[class*="dark"] {
+    background: var(--smamita-blue-dark) !important;
+    border-right-color: rgba(255,255,255,.08) !important;
+}
+
+/* Sidebar header border */
+#sidebar_header {
+    border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+/* Logo text di sidebar */
+#sidebar_header span {
+    color: #fff !important;
+}
+
+/* Sidebar logo icon */
+#sidebar_header .bg-primary {
+    background: var(--smamita-orange) !important;
+}
+
+/* Sidebar menu headings */
+#sidebar_menu .menu-heading {
+    color: rgba(255,255,255,.45) !important;
+}
+
+/* Sidebar menu links */
+#sidebar_menu .menu-title {
+    color: rgba(255,255,255,.75) !important;
+}
+#sidebar_menu .menu-icon i {
+    color: rgba(255,255,255,.55) !important;
+}
+
+/* Sidebar active / hover */
+#sidebar_menu .menu-item.active > .menu-link,
+#sidebar_menu .menu-link:hover {
+    background: rgba(249,115,22,.15) !important;
+    border-radius: .5rem !important;
+}
+#sidebar_menu .menu-item.active > .menu-link .menu-title,
+#sidebar_menu .menu-link:hover .menu-title {
+    color: #F97316 !important;
+}
+#sidebar_menu .menu-item.active > .menu-link .menu-icon i,
+#sidebar_menu .menu-link:hover .menu-icon i {
+    color: #F97316 !important;
+}
+
+/* Sidebar toggle button */
+#sidebar_toggle button {
+    background: rgba(255,255,255,.1) !important;
+    border-color: rgba(255,255,255,.15) !important;
+    color: rgba(255,255,255,.6) !important;
+}
+#sidebar_toggle button:hover {
+    background: rgba(255,255,255,.18) !important;
+    color: #fff !important;
+}
+
+/* ══ Header / Topbar ══ */
+#header {
+    background: #fff !important;
+    border-bottom: 2px solid var(--smamita-orange) !important;
+}
+
+/* Header icon buttons */
+#header .btn-icon {
+    color: var(--smamita-blue) !important;
+}
+#header .btn-icon:hover {
+    background: var(--smamita-blue-light) !important;
+    color: var(--smamita-blue) !important;
+}
+
+/* Avatar in header */
+#header .rounded-full.bg-primary {
+    background: var(--smamita-blue) !important;
+}
+
+/* ══ Metronic primary class overrides ══ */
+.btn.btn-primary,
+.btn-primary {
+    background: var(--smamita-blue) !important;
+    border-color: var(--smamita-blue) !important;
+    color: #fff !important;
+}
+.btn.btn-primary:hover,
+.btn-primary:hover {
+    background: var(--smamita-blue-dark) !important;
+    border-color: var(--smamita-blue-dark) !important;
+}
+
+/* Orange accent button */
+.btn-orange,
+.btn-accent {
+    background: var(--smamita-orange) !important;
+    border-color: var(--smamita-orange) !important;
+    color: #fff !important;
+}
+.btn-orange:hover,
+.btn-accent:hover {
+    background: var(--smamita-orange-hover) !important;
+}
+
+/* Metronic .text-primary → biru */
+.text-primary { color: var(--smamita-blue) !important; }
+.bg-primary    { background: var(--smamita-blue) !important; }
+.border-primary{ border-color: var(--smamita-blue) !important; }
+
+/* Progress bar */
+.progress-bar:not(.bg-success):not(.bg-warning):not(.bg-danger) {
+    background: var(--smamita-blue) !important;
+}
+
+/* Nav active */
+.nav-link.active,
+.nav-pills .nav-link.active {
+    background: var(--smamita-blue) !important;
+    color: #fff !important;
+}
+.nav-tabs .nav-link.active {
+    background: transparent !important;
+    border-bottom-color: var(--smamita-orange) !important;
+    color: var(--smamita-orange) !important;
+}
+
+/* Pagination active */
+.page-item.active .page-link {
+    background: var(--smamita-blue) !important;
+    border-color: var(--smamita-blue) !important;
+}
+.page-item .page-link:hover {
+    background: var(--smamita-blue-light) !important;
+    color: var(--smamita-blue) !important;
+}
+
+/* Form focus */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--smamita-blue) !important;
+    box-shadow: 0 0 0 3px rgba(27,61,140,.15) !important;
+}
+
+/* Checkbox checked */
+.form-check-input:checked {
+    background-color: var(--smamita-blue) !important;
+    border-color: var(--smamita-blue) !important;
+}
+
+/* Card header title accent */
+.card-header::before {
+    content: '';
+    display: block;
+    width: 3px;
+    height: 1rem;
+    background: var(--smamita-orange);
+    border-radius: 9999px;
+    margin-right: .625rem;
+    flex-shrink: 0;
+}
+.card-header {
+    display: flex;
+    align-items: center;
+}
+
+/* ══ Metronic .badge variants ══ */
+.badge.badge-primary,
+.badge.text-bg-primary {
+    background: var(--smamita-blue) !important;
+    color: #fff !important;
+}
+
+/* ══ Metronic menu-item-active (inside sidebar) ══ */
+.menu-item-active:not(#sidebar_menu *) > .menu-link .menu-title,
+.menu-item-active:not(#sidebar_menu *) > .menu-link .menu-icon i {
+    color: var(--smamita-blue) !important;
+}
+.menu-item-active:not(#sidebar_menu *) > .menu-link {
+    background: var(--smamita-blue-light) !important;
+}
+
+/* ══ Metronic .bg-primary / .text-primary overrides (Tailwind-generated) ══ */
+[class*="bg-primary"]:not([class*="bg-primary-"]):not(.badge):not(.btn) {
+    background-color: var(--smamita-blue) !important;
+}
+
+/* ══ SMAMITA topbar brand strip ══ */
+.header-brand {
+    color: var(--smamita-blue) !important;
+    font-weight: 700;
+}
+
+/* ══ Dashboard stat card icons — orange accent ══ */
+.card .size-9.rounded-full.bg-orange-50 { background: var(--smamita-orange-light) !important; }
+.card .size-9 .text-primary { color: var(--smamita-blue) !important; }
+
+/* ══ Guest / Login page ══ */
+.smamita-login-bg {
+    background: linear-gradient(135deg, var(--smamita-blue) 0%, var(--smamita-blue-dark) 100%);
+}
+
+/* ══ Scrollbar SMAMITA ══ */
+#sidebar_scrollable::-webkit-scrollbar-thumb { background: rgba(249,115,22,.4); }
+#sidebar_scrollable::-webkit-scrollbar-thumb:hover { background: var(--smamita-orange); }
+
+/* ══ Active link underline accent ══ */
+a.menu-item-active\:text-primary,
+.menu-item.active .menu-title {
+    color: var(--smamita-orange) !important;
+}
