@@ -45,7 +45,7 @@
         <span class="badge mb-3" style="background:#16a34a;"><i class="bi bi-check-circle me-1"></i>Selesai</span>
         @endif
 
-        @php $firstMaterial = $enr->course->chapters->first()?->materials->first(); @endphp
+        @php $firstMaterial = $enr->course->modules->first()?->chapters->first()?->materials->first(); @endphp
         @if($firstMaterial)
         <a href="{{ route('courses.learn', [$enr->course, $firstMaterial]) }}"
            class="btn btn-sm w-100" style="background:#1B3D8C;color:#fff;">
