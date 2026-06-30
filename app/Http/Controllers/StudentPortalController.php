@@ -27,7 +27,7 @@ class StudentPortalController extends Controller
     {
         $student = $this->student();
 
-        $enrollments = Enrollment::with('course.chapters.materials')
+        $enrollments = Enrollment::with('course.modules.chapters.materials')
             ->where('user_id', $student->id)
             ->latest('enrolled_at')
             ->get();
@@ -39,13 +39,12 @@ class StudentPortalController extends Controller
             ->flip(); // id => index (just for fast ->has())
 
         foreach ($enrollments as $enr) {
-            $totalMaterials = $enr->course->chapters->flatMap->materials->count();
+            $allMaterials = $enr->course->modules->flatMap->chapters->flatMap->materials;
+            $totalMaterials = $allMaterials->count();
             if ($totalMaterials === 0) {
                 $enr->progress_pct = 0;
             } else {
-                $done = $enr->course->chapters->flatMap->materials
-                    ->filter(fn ($m) => $progressMap->has($m->id))
-                    ->count();
+                $done = $allMaterials->filter(fn ($m) => $progressMap->has($m->id))->count();
                 $enr->progress_pct = round($done / $totalMaterials * 100);
             }
         }
