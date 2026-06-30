@@ -196,16 +196,6 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('gamifikasi.*') ? 'active' : '' }}"
-                       href="{{ route('gamifikasi.index') }}">
-                        <span class="nav-link-icon d-md-none d-lg-inline-block">
-                            <i class="bi bi-trophy-fill"></i>
-                        </span>
-                        <span class="nav-link-title">Gamifikasi</span>
-                    </a>
-                </li>
-
-                <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('mengaji.*') ? 'active' : '' }}"
                        href="{{ $u->isStudent() ? route('mengaji.mine') : route('mengaji.index') }}">
                         <span class="nav-link-icon d-md-none d-lg-inline-block">
