@@ -17,15 +17,39 @@
 @section('content')
 
 @php
-    $isEdit    = isset($question);
-    $color     = $quiz->type === 'uts' ? '#F97316' : '#1B3D8C';
-    $colorLt   = $quiz->type === 'uts' ? '#fff5ee' : '#eff3fb';
-    $qType     = old('type', $isEdit ? $question->type : 'single');
-    $options   = old('options', $isEdit ? $question->options->map(fn($o) => ['content' => $o->content, 'is_correct' => $o->is_correct])->toArray() : []);
-    $tfCorrect = $isEdit && $qType === 'true_false' ? ($question->options->firstWhere('content','Benar')?->is_correct ? '0' : '1') : old('tf_correct', '0');
-    // Make sure single/multiple have at least 4 empty option slots
-    if (in_array($qType, ['single','multiple']) && count($options) < 4) {
-        $options = array_pad($options, 4, ['content'=>'','is_correct'=>false]);
+    $isEdit  = isset($question);
+    $color   = $quiz->type === 'uts' ? '#F97316' : '#1B3D8C';
+    $colorLt = $quiz->type === 'uts' ? '#fff5ee' : '#eff3fb';
+    $qType   = old('type', $isEdit ? $question->type : 'single');
+
+    // Load raw options from old() or from the question being edited
+    $rawOpts = old('options', $isEdit
+        ? $question->options->map(fn($o) => ['content' => $o->content, 'is_correct' => $o->is_correct])->toArray()
+        : []);
+
+    // For 'single' type, old() stores the correct answer as 'correct_index' key,
+    // not inside each option — extract it then strip non-numeric keys
+    $correctIdx = isset($rawOpts['correct_index']) ? (string) $rawOpts['correct_index'] : null;
+    $options    = array_values(array_filter($rawOpts, fn($k) => is_numeric($k), ARRAY_FILTER_USE_KEY));
+
+    // Normalize: ensure every option row has both 'content' and 'is_correct'
+    $options = array_map(function ($opt, $idx) use ($correctIdx, $qType) {
+        if (!is_array($opt)) {
+            return ['content' => '', 'is_correct' => false];
+        }
+        $isCorrect = isset($opt['is_correct'])
+            ? (bool) $opt['is_correct']
+            : ($qType === 'single' && $correctIdx !== null && (string) $idx === $correctIdx);
+        return ['content' => $opt['content'] ?? '', 'is_correct' => $isCorrect];
+    }, $options, array_keys($options));
+
+    $tfCorrect = $isEdit && $qType === 'true_false'
+        ? ($question->options->firstWhere('content', 'Benar')?->is_correct ? '0' : '1')
+        : old('tf_correct', '0');
+
+    // Ensure at least 4 option slots for single/multiple
+    if (in_array($qType, ['single', 'multiple']) && count($options) < 4) {
+        $options = array_pad($options, 4, ['content' => '', 'is_correct' => false]);
     }
 @endphp
 <style>:root { --quiz-color: {{ $color }}; --quiz-color-lt: {{ $colorLt }}; }</style>
