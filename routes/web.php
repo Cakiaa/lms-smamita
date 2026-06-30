@@ -37,7 +37,6 @@ use App\Http\Controllers\ReportController;
 use App\Http\Controllers\WebhookController;
 use App\Http\Controllers\ScheduleController;
 use App\Http\Controllers\RaporController;
-use App\Http\Controllers\GamificationController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\BankSoalController;
 use App\Http\Controllers\CertificateController;
@@ -267,15 +266,6 @@ Route::middleware('auth')->group(function () {
     Route::get('rapor/{student}',               [RaporController::class, 'show'])->name('rapor.show');
     Route::get('rapor/{student}/pdf',           [RaporController::class, 'pdf'])->name('rapor.pdf');
     Route::get('rapor/kelas/{classroom}/export', [RaporController::class, 'exportKelas'])->name('rapor.export-kelas');
-
-    /* ---------- Gamifikasi ---------- */
-    Route::get('gamifikasi',                [GamificationController::class, 'index'])->name('gamifikasi.index');
-    Route::get('gamifikasi/badge-saya',     [GamificationController::class, 'badges'])->name('gamifikasi.badges');
-    Route::get('gamifikasi/kelola',         [GamificationController::class, 'adminBadges'])->name('gamifikasi.admin-badges');
-    Route::post('gamifikasi/badge',         [GamificationController::class, 'storeBadge'])->name('gamifikasi.badge.store');
-    Route::put('gamifikasi/badge/{badge}',  [GamificationController::class, 'updateBadge'])->name('gamifikasi.badge.update');
-    Route::delete('gamifikasi/badge/{badge}', [GamificationController::class, 'destroyBadge'])->name('gamifikasi.badge.destroy');
-    Route::post('gamifikasi/award-points',  [GamificationController::class, 'awardPoints'])->name('gamifikasi.award-points');
 
     /* ---------- Bank Soal ---------- */
     Route::get('bank-soal',                                        [BankSoalController::class, 'index'])->name('bank-soal.index');

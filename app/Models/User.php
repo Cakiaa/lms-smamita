@@ -101,8 +101,6 @@ class User extends Authenticatable
     public function quizAttempts() { return $this->hasMany(QuizAttempt::class); }
     public function submissions() { return $this->hasMany(AssignmentSubmission::class); }
     public function attendances() { return $this->hasMany(Attendance::class); }
-    public function badges() { return $this->belongsToMany(Badge::class, 'user_badges')->withPivot('awarded_at'); }
-    public function pointLogs() { return $this->hasMany(PointLog::class); }
     public function loginHistories() { return $this->hasMany(LoginHistory::class); }
     public function activityLogs() { return $this->hasMany(ActivityLog::class); }
     public function chatRooms() { return $this->belongsToMany(ChatRoom::class, 'chat_room_user')->withPivot('last_read_at'); }
